@@ -89,7 +89,7 @@ def CalcTaxAndNetPay(hours, hourlyrate, taxrate):
     grosspay = hours * hourlyrate
     incometax = grosspay * taxrate
     netpay = grosspay - incometax
-    return gorsspay, incometax, netpay
+    return grosspay, incometax, netpay
 
 def printinfo(DetailsPrinted):
     TotEmployees = 0
@@ -157,7 +157,7 @@ if __name__ == "__main__":
     print()
     print("Data Entry")
     UserRole, UserName = Login()
-    DetailsPrint = False
+    DetailsPrinted = False
     EmpTotals = {}
     if (UserRole.upper() == "NONE"):
         print(UserName, " is invalid.")
