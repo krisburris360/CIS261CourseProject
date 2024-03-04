@@ -118,7 +118,7 @@ def printinfo(DetailsPrinted):
         EmpList = EmpDetail.split("|")
         fromdate = EmpList[0]
         if (str(rundate).upper() != "ALL"):
-            checkdate = datetime.strtime(fromdate, "%m/%d/%Y")
+            checkdate = datetime.strptime(fromdate, "%m/%d/%Y")
             if (checkdate < rundate):
                 continue
         todate = EmpList[1]
