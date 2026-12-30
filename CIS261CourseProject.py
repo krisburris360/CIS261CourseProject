@@ -74,7 +74,7 @@ def Login():
         UserDetail = UserDetail.replace("\n", "")
     
         UserList = UserDetail.split("|")
-        if UserName == UserList[0] and CheckPassword(UserPwd == UserList[1]):
+        if UserName == UserList[0] and CheckPassword(UserPwd, UserList[1]):
             UserRole = UserList[2]
             return UserRole, UserName
     return UserRole, UserName
