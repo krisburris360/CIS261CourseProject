@@ -1,6 +1,22 @@
 #Kristofer Burris-Henry, CIS261, Course Project
 from datetime import datetime
 
+import hashlib
+import hmac
+import os
+
+def HashPassword(password, salt=None):
+    if salt is None:
+        salt = os.urandom(16)
+    else:
+        salt = bytes.fromhex(salt)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 200000)
+    return salt.hex() + "$" + digest.hex()
+
+def CheckPassword(password, stored):
+    salt = stored.split("$")[0]
+    return hmac.compare_digest(HashPassword(password, salt), stored)
+    
 def CreateUsers():
     print("Create users, passwords, and roles ")
     UserFile = open("Users.txt", "a+")
@@ -8,7 +24,7 @@ def CreateUsers():
         username = GetUserName()
         if (username.upper() == "END"):
             break
-        userpwd = GetUserPassword()
+        userpwd = HashPassword(GetUserPassword())
         userrole = GetUserRole()
         
         UserDetail = username + "|" + userpwd + "|" + userrole + "\n"
@@ -42,9 +58,8 @@ def printuserinfo():
         UserDetail = UserDetail.replace("\n", "")
         UserList = UserDetail.split("|")
         username = UserList[0]
-        userpassword = UserList[1]
         userrole = UserList[2]
-        print("User Name: ", username, " Password: ", userpassword, " Role: ", userrole)
+        print("User Name: ", username, " Role: ", userrole)
         
 def Login():
     UserFile = open("Users.txt", "r")
@@ -55,11 +70,11 @@ def Login():
     while True:
         UserDetail = UserFile.readline()
         if not UserDetail:
-            return UserRole, UserName, UserPwd
+            return UserRole, UserName
         UserDetail = UserDetail.replace("\n", "")
     
         UserList = UserDetail.split("|")
-        if UserName == UserList[0] and UserPwd == UserList[1]:
+        if UserName == UserList[0] and CheckPassword(UserPwd == UserList[1]):
             UserRole = UserList[2]
             return UserRole, UserName
     return UserRole, UserName
